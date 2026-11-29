@@ -7,7 +7,7 @@ A lightweight `/ai` PowerShell meta-command that turns natural language requests
 - **Cross-version PowerShell support**: Works on both **Windows PowerShell 5.1** and **PowerShell 7.x**.
 - **In-place PSReadLine buffer injection**: Pressing `Enter` on a `/ai ...` line calls the LLM and replaces your prompt buffer in-place so you can review, edit, or press `Enter` to run (automatically falls back to printing + adding to history when PSReadLine is not loaded).
 - **100% environment variable configuration**: No config files, no `.env`, no registry entries.
-- **Generic Chat Completions API**: Works with OpenRouter, LiteLLM, Ollama, OpenAI, and any OpenAI-compatible `/chat/completions` endpoint.
+- **Generic Chat Completions API**: Works with OpenRouter, Google Gemini (AI Studio), LiteLLM, Ollama, OpenAI, and any OpenAI-compatible `/chat/completions` endpoint.
 - **Zero-dependency `iex` install, upgrade, and uninstall**: Installs into both Windows PowerShell 5.1 and PowerShell 7.x profiles when present.
 
 ## Quick Install (`iex`)
@@ -96,6 +96,16 @@ $env:AI_PSHELL_MODEL    = "qwen2.5-coder:7b"
 $env:AI_PSHELL_BASE_URL = "https://api.openai.com/v1"
 $env:AI_PSHELL_API_KEY  = "sk-..."
 $env:AI_PSHELL_MODEL    = "gpt-4o-mini"
+```
+
+### Google Gemini (AI Studio)
+
+Use Google's `/v1beta/openai` OpenAI-compatible endpoint with an API key from [Google AI Studio](https://aistudio.google.com/apikey):
+
+```powershell
+$env:AI_PSHELL_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
+$env:AI_PSHELL_API_KEY  = "<your-gemini-api-key>"
+$env:AI_PSHELL_MODEL    = "gemini-2.5-flash"
 ```
 
 ### Persisting Environment Variables on Windows
